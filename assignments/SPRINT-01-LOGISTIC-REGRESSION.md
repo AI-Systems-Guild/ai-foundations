@@ -55,6 +55,17 @@ Draw the local experiment path:
 
 For each stage, identify its input/output shape, random state, and failure checks. Explain what changes if the data distribution drifts, the positive class becomes rarer, or a threshold change trades precision for recall. State why this experiment does not establish production readiness.
 
+## Role perspectives
+
+All members build and review the same local project, then produce a small role-specific artifact. Rotate roles across sprints so everyone practices each perspective.
+
+- **AI Engineer:** show the gradient derivation, NumPy implementation, scikit-learn comparison, and error analysis. Explain where the model makes mistakes and how the threshold changes outcomes.
+- **Forward Deployed Engineer (FDE):** frame a hypothetical triage or prioritization workflow. Identify who uses the prediction, the cost of false positives and false negatives, what information is missing, and what evidence a stakeholder would need before a pilot.
+- **AI Architect:** document the data flow, train/validation/test boundary, assumptions, failure modes, and limitations in a concise diagram or ADR. Explain why this baseline is or is not suitable for the stated workflow.
+- **AI Platform Engineer:** make the run deterministic and offline, document dependency setup and one-command execution, test the package boundary, and note what packaging, monitoring, access control, and recovery would be needed before serving it.
+
+These are review artifacts within the existing 12-hour estimate, not four separate implementations. No cloud deployment is part of Sprint 1; any later deployment decision belongs to a separately reviewed cloud-readiness step.
+
 ## Deliverables
 
 - Runnable Python package or script with clear module boundaries.
